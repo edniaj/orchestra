@@ -7,6 +7,41 @@ Personal remarks:
 <img width="1195" height="730" alt="image" src="https://github.com/user-attachments/assets/57ee8a23-d9f7-4f47-b2ab-7df51db9efbf" />
 
 This workflow uses a lot more tokens, however most of the tokens are cached input tokens so its cheap. 
+
+## Benchmark results
+
+**Orchestra passed all six missions.** Its regression tests caught 91 of 100 deliberately introduced faults, 33 more than plain Codex. Orchestra used 41% more total tokens than plain Codex.
+
+| Workflow | Model | Faults caught | Total tokens | Uncached input | Output | Passed |
+|:--|:--|--:|--:|--:|--:|--:|
+| Orchestra | GPT-6.3 Astra | 91/100 | 16.51M | 963,651 | 153,269 | 6/6 |
+| Native pstack | Claude Opus 5.6 | 77/100 | 11.04M | 1,148,051 | 362,352 | 5/6 |
+| Plain Codex | GPT-6.3 Astra | 58/100 | 11.72M | 225,246 | 67,999 | 5/6 |
+
+Totals include all six attempts per workflow and all reported agent usage. Cached input accounted for 94.1% of Orchestra's input. These counts measure usage across calls. They do not tell us the bill or how much context was in use at once.
+
+<details>
+<summary>Faults caught by mission</summary>
+
+| Mission | Orchestra | Native pstack | Plain Codex |
+|:--|--:|--:|--:|
+| Stock assignments | 16/16 | 13/16 | 10/16 |
+| Sales returns | 15/17 | 14/17 | 12/17 |
+| Project billing | 15/16 | 10/16 | 4/16 (failed) |
+| Cycle counting | 13/17 | 13/17 (failed) | 9/17 |
+| Campaign funding | 16/17 | 13/17 | 12/17 |
+| Project forecasting | 16/17 | 14/17 | 11/17 |
+
+A delivery had to pass the visible and hidden checks and include an effective regression test. The grader scored fault detection separately, so a failed delivery can still earn credit for the faults its tests exposed.
+
+</details>
+
+We ran each setup once per mission with the same starting files, requests and grader. Orchestra and plain Codex used the same model. Native pstack ran on Claude Code and launched no helpers in these runs. With only 18 attempts and different hosts and models, these results describe this workload.
+
+**Why this version?** On a three-mission subset, a lower-token variant caught 39 of 49 faults. The original caught 44 of 49. Both passed all three missions, so we kept the original for its stronger fault detection.
+
+[Method and limitations](https://github.com/edniaj/orchestra-lab/blob/0e22705876fe83bdf24eb5f880621adc7c1c748f/test_workflow/full_stack/findings.md) · [All 18 scores](https://github.com/edniaj/orchestra-lab/blob/0e22705876fe83bdf24eb5f880621adc7c1c748f/test_workflow/full_stack/results/scorecard.csv) · [Token totals](https://github.com/edniaj/orchestra-lab/blob/0e22705876fe83bdf24eb5f880621adc7c1c748f/test_workflow/full_stack/results/by_arm.csv) · [Three-mission comparison](https://github.com/edniaj/orchestra-lab/blob/0e22705876fe83bdf24eb5f880621adc7c1c748f/test_workflow/context_cost/rerun/by_arm.csv)
+
 ## Credits & Acknowledgements
 
 Orchestra builds on the work of several engineers whose ideas, research and open-source contributions shaped its design.
