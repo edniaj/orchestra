@@ -1,0 +1,14 @@
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.patch
+.DS_Store
+node_modules/
+.orchestra/
+.codex/
+brief.json
+*.local.json
+runs/
+*.jsonl
