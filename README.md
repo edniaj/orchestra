@@ -7,7 +7,28 @@ Personal remarks:
 ![Uploading image.png…]()
 
 This workflow uses a lot more tokens, however most of the tokens are cached input tokens so its cheap. 
+## Credits & Acknowledgements
 
+Orchestra builds on the work of several engineers whose ideas, research and open-source contributions shaped its design.
+
+- **[Lauren Tan / poteto](https://github.com/poteto)** — [pstack](https://github.com/cursor/plugins/tree/main/pstack), research methodology, context management, engineering skills, architecture and verification. A significant influence on Orchestra.
+- **[Ryan Lopopolo](https://github.com/lopopolo/harness-engineering)** — Harness engineering, behavioral specifications, repository guidance and evidence-driven verification.
+- **[Dex Horthy / HumanLayer](https://github.com/humanlayer/humanlayer)** — Context engineering, research isolation and the Research → Plan → Implement methodology.
+- **[YK / CS Dojo](https://agenticcoding.substack.com/)** — Agent orchestration patterns, parallel execution and independent verification.
+- **Boris Cherny** — Parallel development, isolated working trees and execution practices.
+- **Simon Willison** — Testing discipline and establishing reliable baselines.
+- **Barry Zhang & Mahesh Murag** — Agent skills and progressive disclosure.
+- **Hamel Husain & Shreya Shankar** — Evaluation methodology and trace-based analysis.
+
+Orchestra was developed by studying, adapting, integrating and benchmarking these approaches to determine which combinations worked best for our use cases.
+
+Special thanks to everyone who openly shares their engineering knowledge and makes projects like this possible.
+
+### Third-party software
+
+Orchestra includes [pstack v0.15.51](vendor/pstack/README.md), copyright © 2026 Lauren Tan, distributed under its original [MIT License](vendor/pstack/LICENSE).
+
+All third-party materials remain subject to their respective licenses.
 # Orchestra
 
 Run a coding task through research, planning, implementation and independent review with the **Codex CLI**. Each builder works on its own copy. The runner checks the merged result and returns a patch or explains why it stopped.
