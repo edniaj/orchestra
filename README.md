@@ -4,6 +4,7 @@ Personal remarks:
 3. I benchmark the research side of my workflow to establish proper context window management and performance
 4. I benchmark the whole workflow to check for token usage and bugs caught
 <img width="1509" height="735" alt="image" src="https://github.com/user-attachments/assets/9effd28d-3f95-49b4-92ed-f6e8eff19bbd" />
+![Uploading image.png…]()
 
 This workflow uses a lot more tokens, however most of the tokens are cached input tokens so its cheap. 
 
