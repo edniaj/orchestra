@@ -1,3 +1,11 @@
+Personal remarks: 
+1. I've researched a few workflow before building this from scratch.
+2. On my benchmark, it catches way more bugs than standard codex and pstack.
+3. I benchmark the research side of my workflow to establish proper context window management and performance
+4. I benchmark the whole workflow to check for token usage and bugs caught
+
+This workflow uses a lot more tokens, however most of the tokens are cached input tokens so its cheap. 
+
 # Orchestra
 
 Run a coding task through research, planning, implementation and independent review with the **Codex CLI**. Each builder works on its own copy. The runner checks the merged result and returns a patch or explains why it stopped.
