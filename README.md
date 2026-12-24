@@ -10,7 +10,7 @@ This workflow uses a lot more tokens, however most of the tokens are cached inpu
 
 ## Benchmark results
 
-With fixed Medium effort, the benchmarked Orchestra runner **passed 6/6 missions**. Its tests exposed **91/100 seeded faults**, compared with 77 for native pstack and 58 for plain Codex. Earlier experiments tested individual research instructions and helped us choose what to put in the runner.
+The current Orchestra runner **passed 6/6 missions**. Its tests exposed **91/100 seeded faults**, compared with 77 for native pstack and 58 for plain Codex. Earlier experiments tested individual research instructions and helped us choose what to put in the runner.
 
 | Study | Fresh attempts | Main finding |
 |:--|--:|:--|
@@ -219,8 +219,6 @@ All third-party materials remain subject to their respective licenses.
 # Orchestra
 
 Run a coding task through research, planning, implementation and independent review with the **Codex CLI**. Each builder works on its own copy. The runner checks the merged result and returns a patch or explains why it stopped.
-
-**Adaptive reasoning is optional.** Tell Codex "Use Orchestra with adaptive effort" or set `"effort": "adaptive"` in the brief. The runner assigns Medium, High or XHigh per job using [these rules](workflow/implementation.md#adaptive-reasoning). No other setting is needed. Fixed briefs keep their original level. The published benchmark used fixed Medium. Adaptive runs may use more credits and have not been benchmarked.
 
 ## Try it on another device
 
