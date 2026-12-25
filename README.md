@@ -10,7 +10,7 @@ This workflow uses a lot more tokens, however most of the tokens are cached inpu
 
 ## Benchmark results
 
-The current Orchestra runner **passed 6/6 missions**. Its tests exposed **91/100 seeded faults**, compared with 77 for native pstack and 58 for plain Codex. Earlier experiments tested individual research instructions and helped us choose what to put in the runner.
+The fixed-effort runner in the original study **passed 6/6 missions**. Its tests exposed **91/100 seeded faults**, compared with 77 for native pstack and 58 for plain Codex. Earlier experiments tested individual research instructions and helped us choose what to put in the runner.
 
 | Study | Fresh attempts | Main finding |
 |:--|--:|:--|
@@ -220,6 +220,8 @@ All third-party materials remain subject to their respective licenses.
 
 Run a coding task through research, planning, implementation and independent review with the **Codex CLI**. Each builder works on its own copy. The runner checks the merged result and returns a patch or explains why it stopped.
 
+**[Directory maps](workflow/implementation.md#directory-maps)** are maintained in the reviewed patch. If the project has no `DIRECTORY.md`, Orchestra asks before using a mapping subagent. In a new Codex chat, relay the question to the owner and wait for the answer before continuing.
+
 ## Try it on another device
 
 Install Node.js 24.4 or later and Git. Run these commands from the checkout to verify the installation without signing in or calling a model.
@@ -242,7 +244,7 @@ For live work, install and sign in to Codex CLI on this device. It must support 
 
 The automatic runner uses Codex. The app data files supply the actual lesson text consumed by the runner. The transport lives under `test_workflow` because it is shared with the study harness. No benchmark is required to use Orchestra.
 
-The runtime matches the original study revision. The local board, experiment logs, development history and account configuration are outside this distribution. The pinned [pstack](vendor/pstack/README.md) files retain their [original license](vendor/pstack/LICENSE) and [upstream hashes](vendor/pstack.lock.json).
+Directory map maintenance was added after the original study. The local board, experiment logs, development history and account configuration are outside this distribution. The pinned [pstack](vendor/pstack/README.md) files retain their [original license](vendor/pstack/LICENSE) and [upstream hashes](vendor/pstack.lock.json).
 
 ## Starting in a new Codex chat
 
