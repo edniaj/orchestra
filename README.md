@@ -8,6 +8,8 @@ Personal remarks:
 
 This workflow uses a lot more tokens, however most of the tokens are cached input tokens so its cheap. 
 
+**[Role settings and recovery](workflow/implementation.md#integration-and-repair)** · The [example brief](example.brief.json) uses `"effort": "roles"` on GPT-6.3 Astra. Builders use High. Repairs and verification use Medium. Run `node orchestra.mjs policy` to inspect the full split. Earlier checkpoints keep their saved settings. Set `retries` above zero to allow repairs, including handoffs to other assigned owners. The original benchmark used fixed Medium and predates these changes.
+
 ## Benchmark results
 
 The fixed-effort runner in the original study **passed 6/6 missions**. Its tests exposed **91/100 seeded faults**, compared with 77 for native pstack and 58 for plain Codex. Earlier experiments tested individual research instructions and helped us choose what to put in the runner.
